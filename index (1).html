@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>KDKMP Pangandaran | Cocofiber &amp; Briket Kelapa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Koperasi Desa Kelurahan Merah Putih (KDKMP) Pangandaran. Produsen cocofiber, cocopeat, dan briket arang tempurung kelapa dari kebun kelapa pesisir Pangandaran, Jawa Barat.">
+<meta name="theme-color" content="#0F5A66">
+<meta property="og:title" content="KDKMP Pangandaran | Cocofiber &amp; Briket Kelapa">
+<meta property="og:description" content="Cocofiber, cocopeat, dan briket arang tempurung dari kebun kelapa pesisir Pangandaran.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥥%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --laut:#0F5A66;      /* laut Pangandaran */
+  --laut-tua:#0A3F48;
+  --langit:#E6F2F0;    /* langit pagi pantai */
+  --pasir:#F2EBDB;     /* pasir pantai */
+  --sabut:#9A6B3F;     /* sabut kelapa */
+  --arang:#243032;     /* briket / arang tempurung */
+  --putih:#FCFDFB;
+  --merah:#C62828;     /* merah putih */
+  --wa:#1E9E55;
+  --garis:#D9E2DE;
+  --teks:#1E2B2D;
+  --teks-lembut:#51615F;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--teks);background:var(--putih);line-height:1.65;font-size:16px}
+h1,h2,h3{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:var(--laut-tua)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--merah);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:84px 0}
+.judul{max-width:620px;margin-bottom:40px}
+.judul h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
+.judul p{color:var(--teks-lembut)}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#178246}
+.btn-garis{border-color:var(--laut);color:var(--laut);background:transparent}
+.btn-garis:hover{background:var(--laut);color:#fff}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(252,253,251,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--garis)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;color:var(--laut-tua)}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--laut);display:grid;place-items:center}
+.logo i svg{width:20px;height:20px}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:var(--teks-lembut)}
+nav a:hover{color:var(--laut)}
+.bar .btn{padding:9px 18px;font-size:14px}
+
+/* hero */
+.hero{padding:0;background:linear-gradient(180deg,var(--langit) 0%,var(--putih) 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding-top:64px;padding-bottom:30px}
+.lencana{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--garis);border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;font-weight:600;color:var(--laut-tua);margin-bottom:22px}
+.lencana b{width:22px;height:14px;border-radius:3px;background:linear-gradient(180deg,var(--merah) 50%,#fff 50%);border:1px solid #cfd8d4}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;margin-bottom:18px}
+.hero p.lead{font-size:18px;color:var(--teks-lembut);max-width:500px;margin-bottom:28px}
+.hero .aksi{display:flex;flex-wrap:wrap;gap:12px}
+.ilustrasi{width:100%;height:auto;display:block}
+.ombak-1{animation:geser 9s ease-in-out infinite alternate}
+.ombak-2{animation:geser 12s ease-in-out infinite alternate-reverse}
+@keyframes geser{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.pantai-pembatas{display:block;width:100%;height:auto;margin-top:-1px}
+
+/* produk */
+#produk{background:var(--pasir)}
+.produk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.produk{background:var(--putih);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(15,90,102,.08)}
+.motif{height:130px}
+.m-sabut{background:repeating-linear-gradient(100deg,#B58353 0 3px,#8C5F36 3px 6px,#A8774A 6px 9px,#7A5230 9px 11px)}
+.m-peat{background:radial-gradient(circle at 20% 30%,#6B4A2E 0 2px,transparent 3px) 0 0/14px 14px,radial-gradient(circle at 70% 70%,#8A6340 0 2px,transparent 3px) 0 0/11px 11px,#5A3D27}
+.m-briket{background:linear-gradient(135deg,rgba(255,255,255,.07) 25%,transparent 25% 50%,rgba(255,255,255,.07) 50% 75%,transparent 75%) 0 0/26px 26px,#243032}
+.m-arang{background:radial-gradient(ellipse at 30% 40%,#3a4749 0 18%,transparent 19%) 0 0/46px 30px,radial-gradient(ellipse at 70% 70%,#16201f 0 20%,transparent 21%) 0 0/38px 26px,#2c383a}
+.produk-isi{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.produk h3{font-size:21px;font-weight:700}
+.produk p{font-size:14.5px;color:var(--teks-lembut)}
+.produk ul{list-style:none;font-size:13.5px;color:var(--teks);border-top:1px solid var(--garis);padding-top:12px;margin-top:2px}
+.produk li{padding:2px 0}
+.produk li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sabut);margin-right:9px;vertical-align:middle}
+.produk .btn{margin-top:auto;justify-content:center;padding:11px 18px;font-size:14px}
+.catatan{margin-top:26px;font-size:14px;color:var(--teks-lembut)}
+
+/* proses */
+.proses{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;counter-reset:s;position:relative}
+.langkah{padding:0 22px 0 0;position:relative}
+.langkah::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--laut);color:#fff;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;margin-bottom:16px;position:relative;z-index:1}
+.langkah::after{content:"";position:absolute;top:21px;left:44px;right:0;border-top:2px dashed #9CC3C0}
+.langkah:last-child::after{display:none}
+.langkah h3{font-size:19px;margin-bottom:6px}
+.langkah p{font-size:14.5px;color:var(--teks-lembut)}
+
+/* organisasi */
+#organisasi{background:var(--langit)}
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org-level{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;position:relative;padding-top:26px}
+.org-level::before{content:"";position:absolute;top:0;left:50%;height:26px;border-left:2px solid #86B3B0}
+.org-level.pertama{padding-top:0}
+.org-level.pertama::before{display:none}
+.orang{background:#fff;border-radius:var(--radius);padding:18px 20px;min-width:200px;text-align:center;border:1px solid #cfe1de}
+.orang.utama{background:var(--laut);color:#fff;border-color:var(--laut)}
+.orang.utama span{color:#cfe8e6}
+.avatar{width:54px;height:54px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:var(--pasir);color:var(--sabut);font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px}
+.orang.utama .avatar{background:rgba(255,255,255,.16);color:#fff}
+.orang strong{display:block;font-size:16px}
+.orang span{font-size:13.5px;color:var(--teks-lembut)}
+.unit .orang{border-style:dashed;border-color:var(--sabut);background:var(--putih)}
+.unit-judul{margin-top:30px;font-size:14px;font-weight:600;color:var(--laut-tua);text-align:center}
+
+/* lokasi */
+.lokasi-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:stretch}
+.peta{border-radius:var(--radius);overflow:hidden;min-height:340px;border:1px solid var(--garis);background:var(--langit)}
+.peta iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+.info{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.info div h3{font-size:17px;margin-bottom:3px}
+.info div p{color:var(--teks-lembut);font-size:15px}
+
+/* kontak */
+#kontak{background:var(--laut-tua);color:#fff}
+#kontak h2,#kontak h3{color:#fff}
+#kontak .judul p{color:#B9D7D4}
+.kontak-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.daftar-kontak{list-style:none;display:flex;flex-direction:column;gap:16px}
+.daftar-kontak small{display:block;color:#9CC3C0;font-size:13px}
+.daftar-kontak a{text-decoration:none;font-weight:600;font-size:17px}
+.daftar-kontak a:hover{text-decoration:underline}
+.pesan{background:#fff;border-radius:var(--radius);padding:26px;color:var(--teks)}
+.pesan h3{color:var(--laut-tua);font-size:20px;margin-bottom:14px}
+.pesan label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+.pesan input,.pesan select,.pesan textarea{width:100%;padding:11px 13px;border:1.5px solid var(--garis);border-radius:12px;font:inherit;background:var(--putih);color:var(--teks)}
+.pesan input:focus,.pesan select:focus,.pesan textarea:focus{outline:none;border-color:var(--laut)}
+.pesan .btn{margin-top:18px;width:100%;justify-content:center}
+
+footer{background:#072B31;color:#9CC3C0;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* WA mengambang */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:transform .15s}
+.wa-float:hover{transform:scale(1.07)}
+.wa-float svg{width:30px;height:30px}
+
+@media(max-width:860px){
+  nav{display:none}
+  .hero-grid,.lokasi-grid,.kontak-grid{grid-template-columns:1fr}
+  .hero-grid{padding-top:36px}
+  section{padding:64px 0}
+  .langkah{padding:0 0 26px 0}
+  .langkah::after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="KDKMP Pangandaran, ke atas">
+      <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 22V9"/><path d="M12 9C9 9 6 7.5 4 5c3 0 6 .8 8 4Z"/><path d="M12 9c3 0 6-1.5 8-4-3 0-6 .8-8 4Z"/><path d="M12 9C11 6 11 4 12 2c1 2 1 4 0 7Z"/></svg></i>
+      <span data-nama>KDKMP Pangandaran</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#produk">Produk</a>
+      <a href="#proses">Proses</a>
+      <a href="#organisasi">Organisasi</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a class="btn btn-wa" data-wa="Halo, saya ingin bertanya tentang produk koperasi." href="#kontak">Chat WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="lencana"><b aria-hidden="true"></b> Koperasi Desa Kelurahan Merah Putih</div>
+      <h1>Dari kebun kelapa pesisir Pangandaran, langsung ke tangan Anda.</h1>
+      <p class="lead">Cocofiber, cocopeat, dan briket arang tempurung kelapa. Diolah warga desa, dikelola bersama lewat koperasi.</p>
+      <div class="aksi">
+        <a class="btn btn-wa" data-wa="Halo, saya ingin memesan produk koperasi. Bisa minta katalog dan daftar harga?" href="#kontak">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3ZM12 21.7a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.800 1 1-3.700-.2-.4a9.800 9.800 0 1 1 8.400 4.700Zm5.400-7.300c-.3-.1-1.800-.9-2-1s-.5-.1-.7.100-.8 1-.9 1.100-.3.200-.6.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700 6.400 6.400 0 0 0 1.400 3.400 14.700 14.700 0 0 0 5.600 4.900c2 .8 2.800.9 3.800.7a3.200 3.200 0 0 0 2.100-1.500 2.600 2.600 0 0 0 .2-1.500c-.1-.1-.3-.2-.6-.3Z"/></svg>
+          Pesan lewat WhatsApp
+        </a>
+        <a class="btn btn-garis" href="#produk">Lihat produk</a>
+      </div>
+    </div>
+    <svg class="ilustrasi" viewBox="0 0 480 400" role="img" aria-label="Ilustrasi pohon kelapa di pantai dengan matahari terbit di atas laut">
+      <circle cx="330" cy="150" r="58" fill="#F6C96B"/>
+      <circle cx="330" cy="150" r="82" fill="#F6C96B" opacity=".25"/>
+      <rect x="0" y="205" width="480" height="195" fill="#7FC1BC"/>
+      <g class="ombak-1"><path d="M-30 235 q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V270H-30Z" fill="#4FA5A5"/></g>
+      <g class="ombak-2"><path d="M-30 268 q30-14 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0V310H-30Z" fill="#1F7F86"/></g>
+      <path d="M0 330 Q140 292 300 318 T480 306 V400H0Z" fill="#F2EBDB"/>
+      <path d="M0 362 Q160 336 320 356 T480 346 V400H0Z" fill="#E3D5B5"/>
+      <!-- pohon kelapa -->
+      <path d="M118 340 C130 270 120 210 150 120" stroke="#8C5F36" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <g fill="#1F6B4F">
+        <path d="M150 120 C110 95 70 105 40 140 C80 120 115 118 150 120Z"/>
+        <path d="M150 120 C185 88 230 92 262 124 C222 108 186 110 150 120Z"/>
+        <path d="M150 120 C132 80 105 58 66 56 C100 72 126 92 150 120Z"/>
+        <path d="M150 120 C170 76 200 52 240 54 C206 70 178 92 150 120Z"/>
+        <path d="M150 120 C140 150 118 172 88 178 C116 160 134 142 150 120Z"/>
+        <path d="M150 120 C168 152 196 166 226 168 C196 152 174 138 150 120Z"/>
+      </g>
+      <circle cx="144" cy="128" r="8" fill="#7A5230"/><circle cx="158" cy="130" r="8" fill="#8C5F36"/>
+      <!-- pohon kecil -->
+      <path d="M392 326 C396 296 392 270 404 240" stroke="#8C5F36" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g fill="#2A8062"><path d="M404 240C386 228 366 232 352 248c18-8 34-10 52-8Z"/><path d="M404 240c18-14 40-14 54 2-18-6-36-6-54-2Z"/><path d="M404 240c-6-20-20-32-38-34 14 8 26 20 38 34Z"/><path d="M404 240c8-20 24-30 42-30-14 8-28 18-42 30Z"/></g>
+    </svg>
+  </div>
+  <svg class="pantai-pembatas" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C240 70 480 0 720 28 S1200 62 1440 24 V60H0Z" fill="#F2EBDB"/></svg>
+</section>
+
+<section id="produk">
+  <div class="wrap">
+    <div class="judul">
+      <h2>Etalase produk</h2>
+      <p>Semua bahan berasal dari kebun kelapa anggota dan petani sekitar. Tidak ada limbah yang terbuang: sabut jadi serat, tempurung jadi briket.</p>
+    </div>
+    <div class="produk-grid">
+      <article class="produk">
+        <div class="motif m-sabut" role="img" aria-label="Tekstur serat sabut kelapa"></div>
+        <div class="produk-isi">
+          <h3>Cocofiber</h3>
+          <p>Serat sabut kelapa panjang, bersih, dan kering. Cocok untuk tali, jok, media tanam, dan penahan erosi.</p>
+          <ul><li>Dikemas bal atau karung</li><li>Kadar air terjaga</li><li>Tersedia partai besar</li></ul>
+          <a class="btn btn-garis" data-wa="Halo, saya ingin menanyakan harga dan stok Cocofiber." href="#kontak">Tanya harga</a>
+        </div>
+      </article>
+      <article class="produk">
+        <div class="motif m-peat" role="img" aria-label="Tekstur cocopeat"></div>
+        <div class="produk-isi">
+          <h3>Cocopeat</h3>
+          <p>Serbuk sabut kelapa penyimpan air. Media tanam untuk hidroponik, pembibitan, dan pot tanaman hias.</p>
+          <ul><li>Blok press atau curah</li><li>Sudah dicuci (low EC) sesuai pesanan</li><li>Cocok untuk petani dan nursery</li></ul>
+          <a class="btn btn-garis" data-wa="Halo, saya ingin menanyakan harga dan stok Cocopeat." href="#kontak">Tanya harga</a>
+        </div>
+      </article>
+      <article class="produk">
+        <div class="motif m-briket" role="img" aria-label="Tekstur briket arang tempurung kelapa"></div>
+        <div class="produk-isi">
+          <h3>Briket Tempurung Kelapa</h3>
+          <p>Briket arang padat dari tempurung kelapa. Nyala lama, minim asap, dan abu sedikit. Cocok untuk BBQ, kafe, dan restoran.</p>
+          <ul><li>Bentuk kubus atau heksagonal</li><li>Dikemas kardus atau karung</li><li>Bisa kemas dengan merek sendiri</li></ul>
+          <a class="btn btn-garis" data-wa="Halo, saya ingin menanyakan harga dan stok Briket Tempurung Kelapa." href="#kontak">Tanya harga</a>
+        </div>
+      </article>
+      <article class="produk">
+        <div class="motif m-arang" role="img" aria-label="Tekstur arang tempurung curah"></div>
+        <div class="produk-isi">
+          <h3>Arang Tempurung Curah</h3>
+          <p>Arang tempurung kelapa hasil pembakaran terkontrol. Bahan baku briket atau untuk kebutuhan industri kecil.</p>
+          <ul><li>Dijual per karung atau per ton</li><li>Kualitas diseragamkan</li><li>Pengiriman dari Pangandaran</li></ul>
+          <a class="btn btn-garis" data-wa="Halo, saya ingin menanyakan harga dan stok Arang Tempurung Curah." href="#kontak">Tanya harga</a>
+        </div>
+      </article>
+    </div>
+    <p class="catatan">Harga dan stok berubah mengikuti musim panen. Hubungi kami untuk penawaran terbaru, sampel, dan ongkos kirim.</p>
+  </div>
+</section>
+
+<section id="proses">
+  <div class="wrap">
+    <div class="judul">
+      <h2>Dari kebun ke pembeli</h2>
+      <p>Setiap butir kelapa diolah sampai habis, dan hasilnya kembali ke warga lewat koperasi.</p>
+    </div>
+    <div class="proses">
+      <div class="langkah"><h3>Panen kelapa</h3><p>Kelapa dikumpulkan dari kebun anggota dan petani pesisir.</p></div>
+      <div class="langkah"><h3>Pisah sabut dan tempurung</h3><p>Sabut diurai jadi serat dan serbuk, tempurung disortir.</p></div>
+      <div class="langkah"><h3>Olah dan kendalikan mutu</h3><p>Dijemur, dibakar terkendali, dicetak jadi briket, lalu dicek mutunya.</p></div>
+      <div class="langkah"><h3>Kemas dan kirim</h3><p>Dikemas sesuai pesanan dan dikirim dari Pangandaran.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="organisasi">
+  <div class="wrap">
+    <div class="judul">
+      <h2>Struktur organisasi</h2>
+      <p>Koperasi dikelola oleh anggota, untuk anggota. Berikut susunan pengurus dan unit usaha kami.</p>
+    </div>
+    <div class="org">
+      <div class="org-level pertama">
+        <div class="orang utama"><div class="avatar">RA</div><strong>Rapat Anggota</strong><span>Pemegang kuasa tertinggi</span></div>
+      </div>
+      <div class="org-level">
+        <div class="orang"><div class="avatar">P</div><strong>Nama Pengawas</strong><span>Pengawas</span></div>
+        <div class="orang"><div class="avatar">K</div><strong>Nama Ketua</strong><span>Ketua Pengurus</span></div>
+      </div>
+      <div class="org-level">
+        <div class="orang"><div class="avatar">S</div><strong>Nama Sekretaris</strong><span>Sekretaris</span></div>
+        <div class="orang"><div class="avatar">B</div><strong>Nama Bendahara</strong><span>Bendahara</span></div>
+      </div>
+      <p class="unit-judul">Unit usaha</p>
+      <div class="org-level unit">
+        <div class="orang"><strong>Unit Sabut &amp; Cocofiber</strong><span>Pengolahan serat dan cocopeat</span></div>
+        <div class="orang"><strong>Unit Briket &amp; Arang</strong><span>Produksi briket tempurung</span></div>
+        <div class="orang"><strong>Unit Pemasaran</strong><span>Penjualan dan pengiriman</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lokasi">
+  <div class="wrap">
+    <div class="judul">
+      <h2>Lokasi kami</h2>
+      <p>Berada di pesisir selatan Pangandaran, dekat kebun kelapa dan jalur menuju kawasan wisata pantai.</p>
+    </div>
+    <div class="lokasi-grid">
+      <div class="peta">
+        <iframe title="Peta lokasi koperasi di Pangandaran" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Pangandaran,+Jawa+Barat&amp;output=embed" id="peta"></iframe>
+      </div>
+      <div class="info">
+        <div><h3>Alamat</h3><p data-alamat>Jl. [Nama Jalan], Desa [Nama Desa], Kec. [Nama Kecamatan], Kab. Pangandaran, Jawa Barat</p></div>
+        <div><h3>Jam layanan</h3><p>Senin sampai Sabtu, 08.00 sampai 16.00 WIB</p></div>
+        <div><h3>Kunjungan gudang</h3><p>Mau melihat langsung proses dan contoh produk? Buat janji lewat WhatsApp terlebih dahulu.</p></div>
+        <a class="btn btn-garis" data-wa="Halo, saya ingin buat janji kunjungan ke gudang koperasi." href="#kontak" style="align-self:flex-start">Buat janji kunjungan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="judul">
+      <h2>Hubungi kami</h2>
+      <p>Cara tercepat adalah WhatsApp. Ceritakan kebutuhan Anda dan kami balas pada jam layanan.</p>
+    </div>
+    <div class="kontak-grid">
+      <div>
+        <ul class="daftar-kontak">
+          <li><small>WhatsApp</small><a data-wa="Halo, saya ingin bertanya tentang produk koperasi." data-tampil-wa href="#">0812-3456-7890</a></li>
+          <li><small>Email</small><a data-email href="mailto:kdkmp@example.com">kdkmp@example.com</a></li>
+          <li><small>Instagram</small><a data-ig href="https://instagram.com/" target="_blank" rel="noopener">@kdkmp.pangandaran</a></li>
+        </ul>
+        <p style="margin-top:26px"><a class="btn btn-wa" data-wa="Halo, saya ingin bertanya tentang produk koperasi." href="#">Chat WhatsApp sekarang</a></p>
+      </div>
+      <div class="pesan">
+        <h3>Kirim kebutuhan Anda</h3>
+        <label for="f-nama">Nama</label>
+        <input id="f-nama" type="text" placeholder="Nama Anda" autocomplete="name">
+        <label for="f-produk">Produk</label>
+        <select id="f-produk">
+          <option>Cocofiber</option><option>Cocopeat</option><option>Briket Tempurung Kelapa</option><option>Arang Tempurung Curah</option><option>Lainnya</option>
+        </select>
+        <label for="f-jumlah">Jumlah dan keterangan</label>
+        <textarea id="f-jumlah" rows="3" placeholder="Contoh: 500 kg, dikirim ke Bandung"></textarea>
+        <button class="btn btn-wa" id="kirim" type="button">Kirim lewat WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="tahun"></span> <span data-nama>KDKMP Pangandaran</span>. Koperasi Desa Kelurahan Merah Putih.</span>
+    <span>Pangandaran, Jawa Barat</span>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Halo, saya ingin bertanya tentang produk koperasi." href="#" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.1 1.6 5.9L0 24l6.4-1.7a11.9 11.9 0 0 0 5.6 1.4c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.3Zm-8.500 18.200a9.800 9.800 0 0 1-5-1.400l-.4-.2-3.800 1 1-3.700-.2-.4a9.800 9.800 0 1 1 8.400 4.700Zm5.400-7.300c-.3-.1-1.800-.9-2-1s-.5-.1-.7.100-.8 1-.9 1.100-.3.200-.6.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-.9-2.200c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700 6.400 6.400 0 0 0 1.400 3.400 14.700 14.700 0 0 0 5.600 4.900c2 .8 2.800.9 3.800.7a3.200 3.200 0 0 0 2.100-1.500 2.600 2.600 0 0 0 .2-1.500c-.1-.1-.3-.2-.6-.3Z"/></svg>
+</a>
+
+<script>
+/* ====== UBAH DATA KOPERASI DI SINI ====== */
+const CONFIG = {
+  nama: "KDKMP Pangandaran",              // nama koperasi (ganti dengan nama resmi)
+  wa: "6281234567890",                    // nomor WA format 62..., tanpa + atau 0 di depan
+  waTampil: "0812-3456-7890",             // tampilan nomor di halaman
+  email: "kdkmp@example.com",
+  instagram: "kdkmp.pangandaran",         // tanpa @
+  alamat: "Jl. [Nama Jalan], Desa [Nama Desa], Kec. [Nama Kecamatan], Kab. Pangandaran, Jawa Barat",
+  petaQuery: "Pangandaran, Jawa Barat"    // ganti dengan alamat/nama tempat agar pin peta tepat
+};
+/* ======================================== */
+
+const waLink = t => "https://wa.me/" + CONFIG.wa + "?text=" + encodeURIComponent(t);
+
+document.querySelectorAll("[data-wa]").forEach(el => {
+  el.href = waLink(el.dataset.wa);
+  el.target = "_blank"; el.rel = "noopener";
+});
+document.querySelectorAll("[data-nama]").forEach(el => el.textContent = CONFIG.nama);
+document.querySelectorAll("[data-alamat]").forEach(el => el.textContent = CONFIG.alamat);
+document.querySelectorAll("[data-tampil-wa]").forEach(el => el.textContent = CONFIG.waTampil);
+const em = document.querySelector("[data-email]");
+em.href = "mailto:" + CONFIG.email; em.textContent = CONFIG.email;
+const ig = document.querySelector("[data-ig]");
+ig.href = "https://instagram.com/" + CONFIG.instagram; ig.textContent = "@" + CONFIG.instagram;
+document.getElementById("peta").src = "https://www.google.com/maps?q=" + encodeURIComponent(CONFIG.petaQuery) + "&output=embed";
+document.getElementById("tahun").textContent = new Date().getFullYear();
+
+document.getElementById("kirim").addEventListener("click", () => {
+  const nama = document.getElementById("f-nama").value.trim();
+  const produk = document.getElementById("f-produk").value;
+  const ket = document.getElementById("f-jumlah").value.trim();
+  const teks = "Halo, saya " + (nama || "calon pembeli") + ". Saya tertarik dengan " + produk + "." + (ket ? " Kebutuhan: " + ket + "." : "") + " Mohon info harga dan ketersediaan.";
+  window.open(waLink(teks), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
